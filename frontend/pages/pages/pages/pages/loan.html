@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loan Apply</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>Apply for Loan</h1>
+
+  <input id="customerName" placeholder="Customer Name"><br><br>
+  <input id="loanType" placeholder="Home / Personal / Vehicle"><br><br>
+  <input id="amount" placeholder="Loan Amount"><br><br>
+
+  <button onclick="applyLoan()">Apply</button>
+
+  <script>
+    async function applyLoan() {
+      const customerName = document.getElementById("customerName").value;
+      const loanType = document.getElementById("loanType").value;
+      const amount = document.getElementById("amount").value;
+
+      const res = await fetch("http://localhost:3000/api/loans/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customerName, loanType, amount })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>

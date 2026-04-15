@@ -1,0 +1,34 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #506b8c;
+  color: white;
+  text-align: center;
+}
+
+.header {
+  padding: 20px;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.hero {
+  margin-top: 80px;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+.buttons a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 20px;
+  background: #d9a58d;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}

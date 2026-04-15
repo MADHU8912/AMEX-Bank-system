@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open Account</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>Open New Account</h1>
+
+  <input id="name" placeholder="Full Name"><br><br>
+  <input id="email" placeholder="Email"><br><br>
+  <input id="phone" placeholder="Phone"><br><br>
+  <input id="accountType" placeholder="Savings / Current"><br><br>
+
+  <button onclick="applyAccount()">Submit</button>
+
+  <script>
+    async function applyAccount() {
+      const fullName = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const accountType = document.getElementById("accountType").value;
+
+      const res = await fetch("http://localhost:3000/api/accounts/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fullName, email, phone, accountType })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>
