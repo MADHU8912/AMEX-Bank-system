@@ -1,34 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Open Account</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Account - AMEX Bank</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
-  <h1>Open New Account</h1>
+  <div class="page-wrap">
+    <div class="top-actions">
+      <a class="link-btn" href="../index.html">Home</a>
+      <a class="link-btn" href="customer-login.html">Customer Login</a>
+    </div>
 
-  <input id="name" placeholder="Full Name"><br><br>
-  <input id="email" placeholder="Email"><br><br>
-  <input id="phone" placeholder="Phone"><br><br>
-  <input id="accountType" placeholder="Savings / Current"><br><br>
+    <div class="page-title">
+      <h1>Open New Bank Account</h1>
+      <p class="note">Apply online for a savings or current account</p>
+    </div>
 
-  <button onclick="applyAccount()">Submit</button>
+    <div class="form-card">
+      <label>Full Name</label>
+      <input id="name" placeholder="Enter full name" />
+
+      <label>Email</label>
+      <input id="email" type="email" placeholder="Enter email" />
+
+      <label>Phone</label>
+      <input id="phone" placeholder="Enter mobile number" />
+
+      <label>Account Type</label>
+      <select id="accountType">
+        <option value="Savings">Savings</option>
+        <option value="Current">Current</option>
+      </select>
+
+      <button onclick="applyAccount()">Submit Application</button>
+      <p id="msg" class="note"></p>
+    </div>
+  </div>
 
   <script>
     async function applyAccount() {
-      const fullName = document.getElementById("name").value;
-      const email = document.getElementById("email").value;
-      const phone = document.getElementById("phone").value;
+      const fullName = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
       const accountType = document.getElementById("accountType").value;
+      const msg = document.getElementById("msg");
 
-      const res = await fetch("http://localhost:3000/api/accounts/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, phone, accountType })
-      });
+      if (!fullName || !email || !phone) {
+        msg.textContent = "Please fill all fields.";
+        return;
+      }
 
-      const data = await res.json();
-      alert(data.message);
+      try {
+        const res = await fetch("http://localhost:3000/api/accounts/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fullName, email, phone, accountType })
+        });
+
+        const data = await res.json();
+        msg.textContent = data.message || "Application submitted.";
+      } catch (error) {
+        msg.textContent = "Backend not connected. Start backend server first.";
+      }
     }
   </script>
 </body>

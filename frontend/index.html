@@ -1,25 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMEX Bank</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="header">
-    <img src="assets/logo.png" alt="AMEX Bank Logo" class="logo">
-    <h1>AMEX Bank</h1>
-  </header>
+  <nav class="navbar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="AMEX Bank Logo" class="logo" />
+      <div>
+        <h1>AMEX Bank</h1>
+        <p>Trusted Digital Banking</p>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="pages/admin-login.html">Admin</a>
+      <a href="pages/employee-login.html">Employee</a>
+      <a href="pages/customer-login.html">Customer</a>
+    </div>
+  </nav>
 
   <section class="hero">
-    <h2>Welcome to AMEX Bank</h2>
-    <p>Secure banking for customers, employees, and admin.</p>
+    <div class="hero-left">
+      <h2>Modern Banking for Admin, Employee, and Customer</h2>
+      <p>
+        Open accounts, apply for loans, transfer funds, and manage net banking
+        through a premium AMEX Bank dashboard.
+      </p>
 
-    <div class="buttons">
-      <a href="pages/admin-login.html">Admin Login</a>
-      <a href="pages/employee-login.html">Employee Login</a>
-      <a href="pages/customer-login.html">Customer Login</a>
-     <a href="pages/loan.html">
-    <a href="pages/apply-account.html">Apply for Account</a>
+      <div class="hero-buttons">
+        <a class="btn primary" href="pages/apply-account.html">Open Account</a>
+        <a class="btn secondary" href="pages/loan.html">Apply Loan</a>
+        <a class="btn primary" href="pages/customer-login.html">Net Banking</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="card stat-card">
+        <h3>1,000+</h3>
+        <p>Customers Supported</p>
+      </div>
+      <div class="card stat-card">
+        <h3>24/7</h3>
+        <p>Secure Digital Access</p>
+      </div>
+      <div class="card stat-card">
+        <h3>₹ Instant</h3>
+        <p>Fund Transfer Services</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="card feature-card">
+      <h3>Account Opening</h3>
+      <p>Customers can apply online for savings or current accounts.</p>
+    </div>
+
+    <div class="card feature-card">
+      <h3>Loan Services</h3>
+      <p>Apply for personal, home, or vehicle loans with tracking.</p>
+    </div>
+
+    <div class="card feature-card">
+      <h3>Fund Transfer</h3>
+      <p>Transfer money securely between customer accounts.</p>
+    </div>
+
+    <div class="card feature-card">
+      <h3>Role Dashboards</h3>
+      <p>Separate panels for admin, employee, and customer access.</p>
     </div>
   </section>
 </body>

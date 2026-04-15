@@ -12,7 +12,6 @@ router.post("/apply", (req, res) => {
     ...req.body,
     status: "Pending"
   };
-
   accountApplications.push(application);
   res.json({ message: "Account application submitted", application });
 });

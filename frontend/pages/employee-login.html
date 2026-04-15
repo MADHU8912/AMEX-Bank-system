@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Login - AMEX Bank</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="top-actions">
+      <a class="link-btn" href="../index.html">Home</a>
+    </div>
+
+    <div class="page-title">
+      <h1>Employee Login</h1>
+    </div>
+
+    <div class="form-card">
+      <input id="username" placeholder="Employee username" />
+      <input id="password" type="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <p id="msg" class="note"></p>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+
+      try {
+        const res = await fetch("http://localhost:3000/api/auth/employee-login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        msg.textContent = data.message || "";
+      } catch (error) {
+        msg.textContent = "Backend not connected. Start backend server first.";
+      }
+    }
+  </script>
+</body>
+</html>

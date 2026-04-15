@@ -1,32 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Loan Apply</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Application - AMEX Bank</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
-  <h1>Apply for Loan</h1>
+  <div class="page-wrap">
+    <div class="top-actions">
+      <a class="link-btn" href="../index.html">Home</a>
+      <a class="link-btn" href="customer-login.html">Customer Login</a>
+    </div>
 
-  <input id="customerName" placeholder="Customer Name"><br><br>
-  <input id="loanType" placeholder="Home / Personal / Vehicle"><br><br>
-  <input id="amount" placeholder="Loan Amount"><br><br>
+    <div class="page-title">
+      <h1>Loan Application</h1>
+      <p class="note">Apply for home, personal, or vehicle loans</p>
+    </div>
 
-  <button onclick="applyLoan()">Apply</button>
+    <div class="form-card">
+      <label>Customer Name</label>
+      <input id="customerName" placeholder="Enter customer name" />
+
+      <label>Loan Type</label>
+      <select id="loanType">
+        <option value="Personal">Personal Loan</option>
+        <option value="Home">Home Loan</option>
+        <option value="Vehicle">Vehicle Loan</option>
+      </select>
+
+      <label>Loan Amount</label>
+      <input id="amount" type="number" placeholder="Enter loan amount" />
+
+      <button onclick="applyLoan()">Apply Loan</button>
+      <p id="msg" class="note"></p>
+    </div>
+  </div>
 
   <script>
     async function applyLoan() {
-      const customerName = document.getElementById("customerName").value;
+      const customerName = document.getElementById("customerName").value.trim();
       const loanType = document.getElementById("loanType").value;
-      const amount = document.getElementById("amount").value;
+      const amount = document.getElementById("amount").value.trim();
+      const msg = document.getElementById("msg");
 
-      const res = await fetch("http://localhost:3000/api/loans/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customerName, loanType, amount })
-      });
+      if (!customerName || !amount) {
+        msg.textContent = "Please fill all fields.";
+        return;
+      }
 
-      const data = await res.json();
-      alert(data.message);
+      try {
+        const res = await fetch("http://localhost:3000/api/loans/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customerName, loanType, amount })
+        });
+
+        const data = await res.json();
+        msg.textContent = data.message || "Loan request submitted.";
+      } catch (error) {
+        msg.textContent = "Backend not connected. Start backend server first.";
+      }
     }
   </script>
 </body>

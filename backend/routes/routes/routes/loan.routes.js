@@ -8,7 +8,6 @@ router.post("/apply", (req, res) => {
     ...req.body,
     status: "Pending"
   };
-
   loans.push(loan);
   res.json({ message: "Loan application submitted", loan });
 });
